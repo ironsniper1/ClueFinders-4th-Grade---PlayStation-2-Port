@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CF4 Animation Viewer</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --panel-2: #efede8; --line: #dcd8cf;
+    --text: #23211d; --muted: #6f6a60; --accent: #b4561c; --accent-soft: #f6e3d6;
+    --sel: #23211d; --sel-text: #ffffff; --chk-a: #e9e6df; --chk-b: #ffffff;
+    --cmd: #6a4fb0; --snd: #1f7a52; --end: #a3302a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161513; --panel: #1f1e1b; --panel-2: #2a2824; --line: #38352f;
+      --text: #ece8df; --muted: #a29b8d; --accent: #e5874a; --accent-soft: #3a2a1f;
+      --sel: #ece8df; --sel-text: #161513; --chk-a: #2a2824; --chk-b: #1f1e1b;
+      --cmd: #a993e6; --snd: #5cc79a; --end: #e87a73;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161513; --panel: #1f1e1b; --panel-2: #2a2824; --line: #38352f;
+    --text: #ece8df; --muted: #a29b8d; --accent: #e5874a; --accent-soft: #3a2a1f;
+    --sel: #ece8df; --sel-text: #161513; --chk-a: #2a2824; --chk-b: #1f1e1b;
+    --cmd: #a993e6; --snd: #5cc79a; --end: #e87a73;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; grid-template-columns: 280px 1fr; }
+  button, select, input { font: inherit; color: inherit; }
+  aside { border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+  .brand { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  .brand h1 { font-size: 15px; margin: 0; letter-spacing: .01em; }
+  .brand p { margin: 2px 0 10px; color: var(--muted); font-size: 12px; }
+  #search { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+  #tree { overflow: auto; flex: 1; padding: 6px 0 20px; }
+  .arc > summary { list-style: none; cursor: pointer; padding: 5px 16px; display: flex; justify-content: space-between; font-weight: 600; font-size: 13px; }
+  .arc > summary::-webkit-details-marker { display: none; }
+  .arc > summary:hover { background: var(--panel-2); }
+  .arc > summary .n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .res { display: flex; justify-content: space-between; padding: 3px 16px 3px 30px; cursor: pointer; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .res:hover { background: var(--panel-2); }
+  .res.sel { background: var(--sel); color: var(--sel-text); }
+  .res .meta { color: var(--muted); font-size: 12px; }
+  .res.sel .meta { color: inherit; opacity: .75; }
+  main { min-width: 0; min-height: 0; overflow: auto; padding: 18px 22px 40px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+  .head h2 { margin: 0; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .head .facts { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 12px; cursor: pointer; font-size: 13px; }
+  .tab.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
+  .toolbar button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 6px; padding: 4px 10px; cursor: pointer; min-width: 36px; }
+  .toolbar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 74px; }
+  .toolbar label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+  .toolbar select, .toolbar input[type=number] { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 3px 6px; }
+  .toolbar input[type=number] { width: 60px; }
+  .counter { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; margin-left: auto; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+  .stage { border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 72vh; display: grid; place-items: center; padding: 16px; background: var(--panel); }
+  .stage.checker { background-color: var(--chk-b); background-image: conic-gradient(var(--chk-a) 25%, transparent 0 50%, var(--chk-a) 0 75%, transparent 0); background-size: 16px 16px; }
+  .stage.black { background: #000; } .stage.white { background: #fff; } .stage.magenta { background: #ff00ff; }
+  canvas { image-rendering: pixelated; display: block; }
+  .steps { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-height: 72vh; overflow: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .steps table { width: 100%; border-collapse: collapse; }
+  .steps th { position: sticky; top: 0; background: var(--panel-2); text-align: left; font-weight: 600; padding: 5px 8px; color: var(--muted); }
+  .steps td { padding: 3px 8px; border-top: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
+  .steps tr.cur td { background: var(--accent-soft); }
+  .k-cmd { color: var(--cmd); } .k-snd { color: var(--snd); } .k-end { color: var(--end); }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+  .cels { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cel { border: 1px solid var(--line); border-radius: 6px; padding: 4px; background: var(--panel); cursor: pointer; text-align: center; font-size: 11px; color: var(--muted); }
+  .cel.cur { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cel img { display: block; max-width: 96px; max-height: 96px; margin: 0 auto 2px; image-rendering: pixelated;
+    background-color: var(--chk-b); background-image: conic-gradient(var(--chk-a) 25%, transparent 0 50%, var(--chk-a) 0 75%, transparent 0); background-size: 8px 8px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .empty { color: var(--muted); padding: 60px 0; text-align: center; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; background: var(--panel-2); }
+  @media (max-width: 900px) {
+    body { grid-template-columns: 1fr; grid-template-rows: 40vh 1fr; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 14px 16px 30px; }
+    .layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <h1>CF4 Animation Viewer</h1>
+    <p>ASEQ sequences · ClueFinders 4th Grade</p>
+    <input id="search" type="search" placeholder="Filter: archive or id (e.g. cloc01, 4030)" autocomplete="off">
+  </div>
+  <div id="tree"></div>
+</aside>
+<main id="main"><div class="empty">Pick a resource on the left.<br><br>
+  <kbd>Space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> step · <kbd>↑</kbd><kbd>↓</kbd> previous/next resource</div></main>
+
+<script src="extracted/aseq/index.js"></script>
+<script>
+(function () {
+  const IDX = window.ASEQ_INDEX;
+  const main = document.getElementById('main');
+  const tree = document.getElementById('tree');
+  const search = document.getElementById('search');
+  if (!IDX) { main.innerHTML = '<div class="empty">extracted/aseq/index.js is missing. Run tools\\Build-AseqViewerIndex.ps1.</div>'; return; }
+
+  // flat list for ↑/↓ navigation
+  const flat = [];
+  IDX.arcs.forEach(a => a.r.forEach(r => flat.push({ arc: a.n, r })));
+
+  const pref = (k, d) => { try { const v = localStorage.getItem('cf4v.' + k); return v === null ? d : v; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem('cf4v.' + k, v); } catch (e) {} };
+
+  const st = {
+    arc: null, r: null, seq: 0, step: 0, playing: false, timer: null, imgs: [],
+    scale: +pref('scale', 2), bg: pref('bg', 'checker'), sound: pref('sound', '0') === '1', fps: 10, box: null,
+  };
+
+  const celPath = (arc, id, i) => `extracted/aseq/${encodeURIComponent(arc)}/${id}/cel${String(i).padStart(3, '0')}.png`;
+  // step semantics from the engine's step interpreter (FUN_0048f2a7)
+  const kindOf = c => c >= 0 ? 'cel' : c === -1 ? 'end' : c === -2 ? 'loop' : c === -4 ? 'pause' : c === -101 ? 'sound' : c <= -500 ? 'event ' + c : 'nop ' + c;
+
+  // ---------- sidebar ----------
+  function renderTree(filter) {
+    const f = (filter || '').trim().toLowerCase();
+    const frag = document.createDocumentFragment();
+    let shown = 0;
+    IDX.arcs.forEach(a => {
+      const arcHit = !f || a.n.toLowerCase().includes(f);
+      const rs = arcHit ? a.r : a.r.filter(r => String(r.id).includes(f));
+      if (!rs.length) return;
+      const d = document.createElement('details');
+      d.className = 'arc';
+      d.open = !!f && shown < 6 || (st.arc === a.n);
+      const s = document.createElement('summary');
+      s.innerHTML = `<span>${a.n}</span><span class="n">${rs.length}</span>`;
+      d.appendChild(s);
+      const fill = () => {
+        if (d.dataset.filled) return; d.dataset.filled = 1;
+        rs.forEach(r => {
+          const el = document.createElement('div');
+          el.className = 'res'; el.dataset.key = a.n + '/' + r.id;
+          const big = r.c.length === 1 && r.c[0][0] >= 600;
+          el.innerHTML = `<span>${r.id}</span><span class="meta">${big ? 'bg · ' : ''}${r.c.length} cel${r.c.length === 1 ? '' : 's'}${r.s.length > 1 ? ' · ' + r.s.length + ' seq' : ''}</span>`;
+          el.onclick = () => select(a.n, r.id, 0);
+          if (st.arc === a.n && st.r && st.r.id === r.id) el.classList.add('sel');
+          d.appendChild(el);
+        });
+      };
+      if (d.open) fill();
+      d.addEventListener('toggle', () => { if (d.open) fill(); });
+      frag.appendChild(d);
+      shown++;
+    });
+    tree.innerHTML = '';
+    tree.appendChild(frag);
+  }
+  let searchT;
+  search.addEventListener('input', () => { clearTimeout(searchT); searchT = setTimeout(() => renderTree(search.value), 120); });
+
+  function markSel() {
+    tree.querySelectorAll('.res.sel').forEach(e => e.classList.remove('sel'));
+    const el = tree.querySelector(`.res[data-key="${CSS.escape(st.arc + '/' + st.r.id)}"]`);
+    if (el) { el.classList.add('sel'); el.scrollIntoView({ block: 'nearest' }); }
+  }
+
+  // ---------- selection ----------
+  function select(arc, id, seq, keepHash) {
+    const a = IDX.arcs.find(x => x.n === arc); if (!a) return;
+    const r = a.r.find(x => x.id === +id); if (!r) return;
+    stop();
+    st.arc = arc; st.r = r; st.seq = Math.min(seq || 0, Math.max(0, r.s.length - 1)); st.step = 0;
+    st.fps = r.fps > 0 ? r.fps : 10;
+    st.imgs = r.c.map((_, i) => { const im = new Image(); im.onload = () => draw(); im.src = celPath(arc, r.id, i); return im; });
+    if (!keepHash) history.replaceState(null, '', `#${arc}/${r.id}/${st.seq}`);
+    // make sure the archive is open in the tree
+    const det = [...tree.querySelectorAll('details.arc')].find(d => d.querySelector('summary span').textContent === arc);
+    if (det && !det.open) det.open = true;
+    renderMain();
+    markSel();
+    firstFrame();
+    if (seqSteps().some(t => t[2] >= 0) && seqSteps().filter(t => t[2] >= 0).length > 1) play();
+  }
+
+  const seqSteps = () => (st.r && st.r.s[st.seq]) ? st.r.s[st.seq].t : [];
+
+  function computeBox() {
+    const r = st.r, steps = seqSteps();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const use = steps.filter(t => t[2] >= 0 && r.c[t[2]]);
+    (use.length ? use : r.c.map((c, i) => [0, 0, i])).forEach(t => {
+      const c = r.c[t[2]]; x0 = Math.min(x0, t[0]); y0 = Math.min(y0, t[1]);
+      x1 = Math.max(x1, t[0] + c[0]); y1 = Math.max(y1, t[1] + c[1]);
+    });
+    if (!isFinite(x0)) { x0 = y0 = 0; x1 = y1 = 1; }
+    st.box = { x0, y0, w: x1 - x0, h: y1 - y0 };
+  }
+
+  function renderMain() {
+    const r = st.r;
+    const steps = seqSteps();
+    const cmds = new Set(r.s.flatMap(s => s.t.filter(t => t[2] <= -500).map(t => t[2])));
+    main.innerHTML = `
+      <div class="head">
+        <h2>${st.arc} / ${r.id}</h2>
+        <span class="facts">${r.c.length} cel${r.c.length === 1 ? '' : 's'} · ${r.s.length} sequence${r.s.length === 1 ? '' : 's'} · palette ${r.pal || '?'} · ${r.fps ? r.fps + ' fps' : 'per-frame timing'}</span>
+      </div>
+      ${r.s.length > 1 ? `<div class="tabs">${r.s.map((s, i) => `<button class="tab ${i === st.seq ? 'sel' : ''}" data-seq="${i}">seq ${i} · ${s.t.filter(t => t[2] >= 0).length} fr</button>`).join('')}</div>` : ''}
+      <div class="toolbar">
+        <button id="prev" title="Previous step (←)">◀︎</button>
+        <button id="pp" class="primary" title="Play / pause (Space)">Play</button>
+        <button id="next" title="Next step (→)">▶︎</button>
+        <label>fps <input id="fps" type="number" min="1" max="60" value="${st.fps}"></label>
+        <label>zoom <select id="scale">${[1, 2, 3, 4].map(s => `<option value="${s}" ${s === st.scale ? 'selected' : ''}>${s}×</option>`).join('')}<option value="0" ${st.scale === 0 ? 'selected' : ''}>fit</option></select></label>
+        <label>bg <select id="bg">${['checker', 'black', 'white', 'magenta'].map(b => `<option ${b === st.bg ? 'selected' : ''}>${b}</option>`).join('')}</select></label>
+        <label><input id="snd" type="checkbox" ${st.sound ? 'checked' : ''}> sound</label>
+        <span class="counter" id="counter"></span>
+      </div>
+      <div class="layout">
+        <div>
+          <div class="stage ${st.bg}" id="stage"><canvas id="cv"></canvas></div>
+          <div class="note">Seq registration point (${r.s[st.seq] ? r.s[st.seq].rx + ', ' + r.s[st.seq].ry : '–'}). Steps place each cel at its (x, y); negative cels are commands. <b>pause</b> = settle point (the script's <code>paused</code> handler runs; non-looping animations stop there; the viewer keeps going).${cmds.size ? ' <b>event</b> steps (' + [...cmds].join(', ') + ') call the script\'s <code>special</code> handler, which reads the code, x and y with <code>get obj param 1/2/3</code>.' : ''}</div>
+        </div>
+        <div class="steps"><table><thead><tr><th>#</th><th>step</th><th>x</th><th>y</th><th>extra</th></tr></thead><tbody id="steps">
+          ${steps.map((t, i) => { const k = kindOf(t[2]); const cls = t[2] >= 0 ? '' : t[2] === -101 ? 'k-snd' : (t[2] === -1 || t[2] === -2) ? 'k-end' : 'k-cmd';
+            return `<tr data-i="${i}"><td>${i}</td><td class="${cls}">${k === 'cel' ? 'cel ' + t[2] : k}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[3]}</td></tr>`; }).join('')}
+        </tbody></table></div>
+      </div>
+      <h3>Cels</h3>
+      <div class="cels" id="cels">${r.c.map((c, i) => `<div class="cel" data-c="${i}"><img loading="lazy" src="${celPath(st.arc, r.id, i)}" alt="cel ${i}">${i} · ${c[0]}×${c[1]}</div>`).join('')}</div>`;
+
+    main.querySelectorAll('.tab').forEach(b => b.onclick = () => { stop(); st.seq = +b.dataset.seq; history.replaceState(null, '', `#${st.arc}/${st.r.id}/${st.seq}`); renderMain(); firstFrame(); play(); });
+    document.getElementById('pp').onclick = () => st.playing ? stop() : play();
+    document.getElementById('prev').onclick = () => { stop(); stepBy(-1); };
+    document.getElementById('next').onclick = () => { stop(); stepBy(1); };
+    document.getElementById('fps').onchange = e => { st.fps = Math.max(1, Math.min(60, +e.target.value || 10)); if (st.playing) { stop(); play(); } };
+    document.getElementById('scale').onchange = e => { st.scale = +e.target.value; save('scale', st.scale); draw(); };
+    document.getElementById('bg').onchange = e => { st.bg = e.target.value; save('bg', st.bg); document.getElementById('stage').className = 'stage ' + st.bg; };
+    document.getElementById('snd').onchange = e => { st.sound = e.target.checked; save('sound', st.sound ? '1' : '0'); };
+    document.getElementById('steps').onclick = e => { const tr = e.target.closest('tr'); if (tr) { stop(); st.step = +tr.dataset.i; draw(); } };
+    document.getElementById('cels').onclick = e => {
+      const c = e.target.closest('.cel'); if (!c) return;
+      const i = seqSteps().findIndex(t => t[2] === +c.dataset.c);
+      stop(); if (i >= 0) { st.step = i; draw(); } else { drawCelAlone(+c.dataset.c); }
+    };
+    computeBox();
+  }
+
+  // ---------- playback ----------
+  function firstFrame() {
+    const steps = seqSteps();
+    const i = steps.findIndex(t => t[2] >= 0);
+    st.step = i >= 0 ? i : 0;
+    draw();
+  }
+  // Advance to the next cel step, running commands on the way. Returns false at END.
+  function advance(playSounds) {
+    const steps = seqSteps(); if (!steps.length) return false;
+    for (let guard = 0; guard < steps.length + 2; guard++) {
+      let n = st.step + 1;
+      if (n >= steps.length) return false;
+      const c = steps[n][2];
+      if (c === -1) return false;
+      if (c === -2) { st.step = -1; continue; }                     // loop to start
+      st.step = n;
+      if (c === -101 && playSounds) sound(steps[n][3]);
+      if (c >= 0) return true;
+    }
+    return false;
+  }
+  function stepBy(d) {
+    const steps = seqSteps(); if (!steps.length) return;
+    if (d > 0) { if (!advance(false)) firstFrame(); }
+    else {
+      let i = st.step;
+      do { i = (i - 1 + steps.length) % steps.length; } while (steps[i][2] < 0 && i !== st.step);
+      st.step = i;
+    }
+    draw();
+  }
+  function play() {
+    if (st.playing || !st.r) return;
+    st.playing = true;
+    const pp = document.getElementById('pp'); if (pp) pp.textContent = 'Pause';
+    // sound cues placed before the first cel
+    seqSteps().slice(0, st.step).forEach(t => { if (t[2] === -101) sound(t[3]); });
+    st.timer = setInterval(() => {
+      if (!advance(true)) {               // END: restart so the loop is visible
+        firstFrame();
+        seqSteps().slice(0, st.step).forEach(t => { if (t[2] === -101) sound(t[3]); });
+        return;
+      }
+      draw();
+    }, 1000 / st.fps);
+  }
+  function stop() {
+    st.playing = false; clearInterval(st.timer); st.timer = null;
+    const pp = document.getElementById('pp'); if (pp) pp.textContent = 'Play';
+  }
+  const audioCache = {};
+  function sound(id) {
+    if (!st.sound) return;
+    const p = IDX.snd[st.arc + '|' + id] || Object.entries(IDX.snd).find(([k]) => k.endsWith('|' + id))?.[1];
+    if (!p) return;
+    const a = audioCache[p] || (audioCache[p] = new Audio(p));
+    try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) {}
+  }
+
+  // ---------- drawing ----------
+  function scaleFor(w, h) {
+    if (st.scale) return st.scale;
+    const stage = document.getElementById('stage');
+    const sw = (stage ? stage.clientWidth : 800) - 34, sh = Math.max(200, window.innerHeight * 0.72 - 34);
+    return Math.max(0.25, Math.min(sw / w, sh / h));
+  }
+  function draw() {
+    const cv = document.getElementById('cv'); if (!cv || !st.r) return;
+    const steps = seqSteps(), t = steps[st.step], b = st.box;
+    const s = scaleFor(b.w, b.h);
+    cv.width = Math.max(1, Math.round(b.w * s)); cv.height = Math.max(1, Math.round(b.h * s));
+    const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, cv.width, cv.height);
+    if (t && t[2] >= 0) {
+      const im = st.imgs[t[2]];
+      if (im && im.complete && im.naturalWidth) g.drawImage(im, Math.round((t[0] - b.x0) * s), Math.round((t[1] - b.y0) * s), im.naturalWidth * s, im.naturalHeight * s);
+    }
+    const cel = t && t[2] >= 0 ? t[2] : null;
+    const nCel = steps.filter(x => x[2] >= 0).length;
+    const pos = steps.slice(0, st.step + 1).filter(x => x[2] >= 0).length;
+    const ctr = document.getElementById('counter');
+    if (ctr) ctr.textContent = `frame ${pos}/${nCel} · step ${st.step} · cel ${cel ?? '–'}`;
+    document.querySelectorAll('#steps tr.cur').forEach(r => r.classList.remove('cur'));
+    const row = document.querySelector(`#steps tr[data-i="${st.step}"]`);
+    if (row) { row.classList.add('cur'); if (st.playing) row.scrollIntoView({ block: 'nearest' }); }
+    document.querySelectorAll('#cels .cel.cur').forEach(c => c.classList.remove('cur'));
+    if (cel !== null) { const c = document.querySelector(`#cels .cel[data-c="${cel}"]`); if (c) c.classList.add('cur'); }
+  }
+  function drawCelAlone(i) {
+    const cv = document.getElementById('cv'), im = st.imgs[i]; if (!cv || !im) return;
+    const s = scaleFor(im.naturalWidth || 1, im.naturalHeight || 1);
+    cv.width = Math.max(1, im.naturalWidth * s); cv.height = Math.max(1, im.naturalHeight * s);
+    const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0, cv.width, cv.height);
+    document.getElementById('counter').textContent = `cel ${i} (not used in this sequence)`;
+  }
+
+  // ---------- keyboard / hash ----------
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, select')) return;
+    if (e.key === ' ') { e.preventDefault(); st.playing ? stop() : play(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stop(); stepBy(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); stepBy(-1); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      let i = flat.findIndex(x => x.arc === st.arc && x.r === st.r);
+      i = Math.max(0, Math.min(flat.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+      select(flat[i].arc, flat[i].r.id, 0);
+    }
+  });
+  window.addEventListener('resize', () => { if (st.scale === 0) draw(); });
+  // never keep looping (and playing sound cues) in a hidden tab or window
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); Object.values(audioCache).forEach(a => { try { a.pause(); } catch (e) {} }); } });
+
+  renderTree('');
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (h.length < 2) return;
+    if (st.r && h[0] === st.arc && +h[1] === st.r.id && +(h[2] || 0) === st.seq) return;
+    select(h[0], +h[1], +(h[2] || 0), true);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
