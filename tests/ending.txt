@@ -1,0 +1,10 @@
+# the ending: CF4_TEST_SET="PLOC2VisitedCount=12" build/cf4-headless --script PLOC2.MPS ...
+# skips the climax and epilogue movies, the congratulations RDialog -> Play Again -> sign-in, types a name
+4000 key space
+7000 key space
+9500 click 402 173
+14000 key z
+14200 key o
+14400 key e
+15000 shot e_signin.png
+15100 quit

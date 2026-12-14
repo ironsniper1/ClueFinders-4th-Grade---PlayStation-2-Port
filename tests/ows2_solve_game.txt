@@ -1,0 +1,41 @@
+# OWS2 in game mode, first dataset (answer.1): "The lion jumps at the gazelle ."
+1000 key space
+2000 key space
+3000 key space
+4000 key space
+5000 key space
+8000 shot a_start.png
+9000 down 101 425
+9100 move 300 200
+9200 move 130 111
+9300 up 130 111
+10000 down 142 425
+10100 move 300 200
+10200 move 167 111
+10300 up 167 111
+11000 down 188 425
+11100 move 300 200
+11200 move 210 111
+11300 up 210 111
+12000 down 235 425
+12100 move 300 200
+12200 move 248 111
+12300 up 248 111
+13000 down 330 425
+13100 move 300 200
+13200 move 280 111
+13300 up 280 111
+14000 down 410 425
+14100 move 300 200
+14200 move 326 111
+14300 up 326 111
+17000 shot b_words.png
+18000 down 88 237
+18100 move 300 200
+18200 move 445 111
+18300 up 445 111
+19000 shot c_period.png
+24000 shot d_solved.png
+32000 shot e_after.png
+40000 shot f_later.png
+50000 shot g_later.png

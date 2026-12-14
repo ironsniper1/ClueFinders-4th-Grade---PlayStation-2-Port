@@ -1,0 +1,2 @@
+3000 shot cws4_a.png
+3100 quit

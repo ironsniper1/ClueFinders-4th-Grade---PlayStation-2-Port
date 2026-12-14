@@ -1,0 +1,13 @@
+# open LapTrap, Return to Game, then the scene must respond again (click a jeep -> drive to the hub)
+500 key space
+1500 key space
+3500 key s
+3600 key a
+3700 key m
+4500 click 394 374
+6000 key space
+62000 click 50 268
+64000 click 425 438
+66000 shot lt_returned.png
+70000 click 420 260
+100000 quit

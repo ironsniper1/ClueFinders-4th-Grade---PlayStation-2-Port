@@ -1,0 +1,16 @@
+# after the intro dialogue: click Joni (she speaks), then pick jeep 3
+500 key space
+1500 key space
+3500 key s
+3600 key a
+3700 key m
+4500 click 394 374
+5500 shot mvop2.png
+6000 key space
+62000 click 150 400
+64000 shot click_joni.png
+75000 click 420 260
+77000 shot click_jeep_2s.png
+85000 shot click_jeep_10s.png
+100000 shot click_jeep_25s.png
+100100 quit

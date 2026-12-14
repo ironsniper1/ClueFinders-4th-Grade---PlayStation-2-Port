@@ -1,0 +1,16 @@
+# opening scene: skip the movie, wait for the intro, open LapTrap, open the Cairo map, click the Cairo hub
+# (a new player has not been there yet: LapTrap says 0x7731 and nothing else happens)
+500 key space
+1500 key space
+3500 key s
+3600 key a
+3700 key m
+4500 click 394 374
+6000 key space
+62000 click 50 268
+64000 shot lt_menu.png
+70000 click 247 90
+72000 shot lt_map.png
+75000 click 235 136
+80000 shot lt_after_map.png
+80100 quit

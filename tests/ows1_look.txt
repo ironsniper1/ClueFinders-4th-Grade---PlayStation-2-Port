@@ -1,0 +1,8 @@
+# OWS1 (Columns R Us): skip the intro, screenshot the first column's blocks
+1000 key space
+2000 key space
+3000 key space
+4000 key space
+5000 key space
+6000 key space
+9000 shot a_start.png

@@ -1,0 +1,10 @@
+1000 key space
+12000 down 245 163
+12100 move 300 300
+12200 move 330 440
+12300 move 332 442
+12400 shot cws3_drag.png
+12500 up 332 442
+13000 shot cws3_drop.png
+20000 shot cws3_after.png
+20100 quit

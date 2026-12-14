@@ -1,0 +1,24 @@
+# Choose Activity button; GO on Gorgeous Fabrics (CWS2), which travels there; CWS2's Choose Activity button,
+# then GO on CWS2 itself, which only closes LapTrap
+# needs a save with player Bob (copy out\4THADV.DAT): sign-in -> Practice Mode opens LapTrap on Choose an
+# Activity; Choose Levels; the LapTrap menu button; the menu's Choose Activity; Choose Levels again and its
+500 key space
+1500 key space
+3000 click 120 225
+3500 click 250 445
+6000 shot a_choose.png
+7000 click 415 450
+8000 shot b_levels.png
+9000 click 600 450
+10000 shot c_menu.png
+11000 click 250 90
+12000 shot d_choose.png
+13000 click 415 450
+14000 click 490 433
+15000 shot e_choose.png
+16000 click 102 114
+16050 shot t1.png
+16300 shot t2.png
+17000 shot t3.png
+18000 shot t4.png
+24000 shot f_cws2.png

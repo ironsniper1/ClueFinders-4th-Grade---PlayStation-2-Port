@@ -1,0 +1,10 @@
+1000 key space
+12000 down 470 452
+12100 move 470 300
+12200 move 480 150
+12300 move 480 100
+12400 shot cut_drag.png
+12500 up 480 100
+13000 shot cut_drop.png
+20000 shot cut_after.png
+20100 quit

@@ -1,0 +1,5 @@
+1000 key space
+12000 shot loc.png
+12500 click 465 300
+13500 shot bp_open.png
+14000 quit

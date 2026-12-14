@@ -1,0 +1,13 @@
+9000 down 220 262
+9100 move 300 270
+9200 move 520 285
+9300 shot dragging.png
+9400 up 520 285
+9600 shot one_on_tray.png
+10000 down 292 262
+10100 move 400 270
+10200 move 560 285
+10300 up 560 285
+10600 shot two_on_tray.png
+16000 shot after_solved.png
+16100 quit

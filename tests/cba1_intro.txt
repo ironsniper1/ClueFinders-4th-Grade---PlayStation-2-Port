@@ -1,0 +1,16 @@
+# sign in a new player and watch the opening scene (walk-in, dealer and Joni dialogue)
+500 key space
+1500 key space
+3500 key s
+3600 key a
+3700 key m
+4500 click 394 374
+5500 shot mvop2.png
+6000 key space
+6000 shot cba1_06s.png
+8000 shot cba1_08s.png
+12000 shot cba1_12s.png
+20000 shot cba1_20s.png
+35000 shot cba1_35s.png
+60000 shot cba1_60s.png
+60100 quit

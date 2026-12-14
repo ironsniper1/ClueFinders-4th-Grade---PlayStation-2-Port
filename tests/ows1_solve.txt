@@ -1,0 +1,21 @@
+# OWS1 (Columns R Us), practice, fresh player: the first column is 7 in.; stack the two 3.5 in. blocks
+# on the first base, then watch the cap go on and the second column start (the built column must stay)
+1000 key space
+2000 key space
+3000 key space
+4000 key space
+5000 key space
+6000 key space
+9000 shot a_start.png
+10000 down 180 430
+10100 move 250 300
+10200 move 258 320
+10300 up 258 320
+11000 down 420 420
+11100 move 250 300
+11200 move 258 300
+11300 up 258 300
+12000 shot b_built.png
+16000 shot c_cap.png
+22000 shot d_after.png
+30000 shot e_later.png

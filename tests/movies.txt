@@ -1,0 +1,8 @@
+# intro movies: logo, opening (skipped with space after a minute), title, then sign-in
+3000 shot movie_logo.png
+9000 shot movie_opening_early.png
+60000 shot movie_opening_60s.png
+60500 key space
+63000 shot movie_title.png
+68000 shot after_title.png
+68500 quit

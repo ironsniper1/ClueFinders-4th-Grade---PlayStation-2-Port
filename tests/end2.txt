@@ -1,0 +1,8 @@
+4000 key space
+7000 key space
+9500 click 402 173
+14000 key z
+14200 key o
+14400 key e
+15000 shot e_signin.png
+15100 quit

@@ -1,0 +1,14 @@
+# skip the intro movies (space on the logo jumps to the title, space on the title ends it),
+# type a new player name, start the game
+500 key space
+1500 key space
+3000 shot signin.png
+3500 key s
+3600 key a
+3700 key m
+4000 shot typed.png
+4500 click 394 374
+6000 shot after_start_1s.png
+9000 shot after_start_4s.png
+13000 shot after_start_8s.png
+13100 quit

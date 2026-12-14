@@ -1,0 +1,13 @@
+# OHUB with the first door already open (CF4_TEST_SET=hubRoundsCompleted=1;OCutawayMoviePlayed=1): wait for the
+# walk-in and speeches, walk through the door (eForwardHotspotClicked -> eNewRound: GoToBlack .. DisplayScreen),
+# then the second room must show and take clicks.
+1000 key space
+3000 key space
+6000 key space
+9000 key space
+12000 key space
+15000 click 320 200
+17000 shot door_walk.png
+25000 shot room2.png
+25500 click 320 200
+27000 shot room2_click.png

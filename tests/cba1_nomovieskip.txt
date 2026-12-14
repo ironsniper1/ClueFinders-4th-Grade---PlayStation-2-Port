@@ -1,0 +1,9 @@
+# let the second opening movie (MVOP2, ~104 s) play to the end, then look at the scene's colours
+500 key space
+1500 key space
+3500 key s
+3600 key a
+3700 key m
+4500 click 394 374
+112000 shot after_mvop2_end.png
+112100 quit

@@ -1,0 +1,2 @@
+20000 shot ows4_a.png
+20100 quit

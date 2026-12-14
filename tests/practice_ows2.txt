@@ -1,0 +1,13 @@
+# needs a save with player Bob (copy out\4THADV.DAT): sign-in -> Practice Mode -> GO on the Art Mouse (OWS2)
+500 key space
+1500 key space
+3000 click 120 225
+3500 click 250 445
+6000 shot a_choose.png
+7000 click 102 208
+14000 shot b_ows2.png
+16000 key space
+17000 key space
+18000 key space
+19000 key space
+22000 shot c_ows2.png

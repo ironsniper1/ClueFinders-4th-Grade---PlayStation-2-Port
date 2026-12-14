@@ -1,0 +1,8 @@
+3000 shot a_climax.png
+4000 key space
+6000 shot b_epilog.png
+7000 key space
+9000 shot c_dialog.png
+9100 key space
+9500 shot d_dialog.png
+9600 quit

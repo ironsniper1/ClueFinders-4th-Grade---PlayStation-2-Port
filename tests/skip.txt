@@ -1,0 +1,15 @@
+# skip the intro movies, click the empty name box (opens the on-screen keyboard on consoles),
+# type a name, click Start Game; the opening movie plays with no music, the music starts after it
+500 key space
+1500 key space
+3000 click 200 240
+3200 key s
+3300 key a
+3400 key m
+3600 shot typed.png
+4000 click 394 374
+6000 shot after_start_1s.png
+8000 click 320 240
+9000 key space
+12000 shot after_movie.png
+12100 quit

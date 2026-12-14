@@ -1,0 +1,3 @@
+# the TLC banner is on screen around frame 40 of LOGO.SMK (5 s in); run with --jitter
+5100 shot logo_5s.png
+5200 quit

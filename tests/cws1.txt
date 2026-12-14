@@ -1,0 +1,3 @@
+8000 shot cws1_8s.png
+20000 shot cws1_20s.png
+20100 quit

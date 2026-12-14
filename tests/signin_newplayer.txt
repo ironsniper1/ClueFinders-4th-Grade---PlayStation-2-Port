@@ -1,0 +1,14 @@
+# with a player already saved: click a name (highlight only, must not start), then New Player Sign-In,
+# type a different name, click Start Game
+500 key space
+1500 key space
+3000 click 200 222
+3200 shot picked.png
+3500 click 243 375
+3700 key b
+3800 key o
+3900 key b
+4100 shot typed.png
+4500 click 394 374
+6500 shot after_start.png
+6600 quit

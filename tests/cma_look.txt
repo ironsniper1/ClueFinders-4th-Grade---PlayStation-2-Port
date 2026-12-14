@@ -1,0 +1,2 @@
+# CMA (Secret Chamber Challenge): screenshot the board and the pieces once the intro is over
+12000 shot a_board.png

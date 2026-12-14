@@ -1,0 +1,13 @@
+1000 key space
+12000 down 180 415
+12100 move 220 330
+12200 move 258 300
+12300 up 258 300
+12800 shot ows1_one.png
+13000 down 340 440
+13100 move 300 300
+13200 move 258 230
+13300 up 258 230
+13800 shot ows1_two.png
+21000 shot ows1_after.png
+21100 quit

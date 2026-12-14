@@ -1,0 +1,13 @@
+9000 down 220 262
+9200 move 520 285
+9400 up 520 285
+9600 shot one.png
+10000 down 330 262
+10200 move 560 285
+10400 up 560 285
+10700 shot wrong_two.png
+11000 down 520 262
+11200 move 250 300
+11400 up 250 300
+11700 shot taken_back.png
+11800 quit

@@ -1,0 +1,12 @@
+29000 move 515 310
+29100 down 515 310
+29300 move 450 250
+29500 move 393 172
+29600 shot cws4_drag.png
+29700 up 393 172
+30000 shot cws4_b.png
+31500 shot cws4_c.png
+34000 shot cws4_c2.png
+45000 shot cws4_d.png
+60000 shot cws4_e.png
+60100 quit

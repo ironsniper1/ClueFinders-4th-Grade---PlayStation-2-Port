@@ -1,0 +1,20 @@
+# build output
+build/
+out/
+*.o
+*.elf
+*.ELF
+
+# game data and player saves are never committed (bring your own disc)
+RSC/
+scripts/*.MPS
+4THADV.DAT
+*.SMK
+*.smk
+*.zip
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

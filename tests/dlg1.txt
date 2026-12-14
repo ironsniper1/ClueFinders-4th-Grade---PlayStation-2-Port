@@ -1,0 +1,8 @@
+500 key space
+1500 key space
+3000 shot a_signin.png
+3500 key esc
+4000 shot b_exit.png
+4200 key x
+4500 shot c_afterkey.png
+4600 quit

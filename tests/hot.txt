@@ -1,0 +1,7 @@
+500 key space
+1500 key space
+2000 click 560 300
+2300 shot normal.png
+2500 click 243 375
+2520 shot hot.png
+2600 quit

@@ -1,0 +1,25 @@
+# opening scene, open LapTrap, the Club screen and a page, then Progress and Levels
+500 key space
+1500 key space
+3500 key s
+3600 key a
+3700 key m
+4500 click 394 374
+6000 key space
+62000 click 50 268
+64000 click 175 208
+66000 shot lt_club.png
+66500 click 310 360
+68000 shot lt_club_joni.png
+68500 click 597 455
+70000 shot lt_club_back.png
+70500 click 600 22
+72000 click 260 148
+76000 shot lt_progress.png
+77000 click 450 76
+78000 click 474 140
+79000 shot lt_prog_dialog.png
+79500 click 465 172
+80500 click 588 76
+81500 shot lt_prog_after.png
+81600 quit

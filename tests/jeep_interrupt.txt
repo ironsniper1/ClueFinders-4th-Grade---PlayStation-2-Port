@@ -1,0 +1,3 @@
+1000 key space
+18000 click 420 260
+24000 quit

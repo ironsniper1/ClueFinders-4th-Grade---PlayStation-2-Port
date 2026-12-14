@@ -1,0 +1,4 @@
+# boot to the sign-in screen
+1000 shot signin_1s.png
+3000 shot signin_3s.png
+3200 quit

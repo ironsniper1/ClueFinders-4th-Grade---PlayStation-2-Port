@@ -1,0 +1,21 @@
+# needs a save with players Bob and Sam (copy out\4THADV.DAT): Exit Game -> No, a click behind the box is ignored,
+# Ctrl-R on Bob -> No, Ctrl-R -> Yes (Bob deleted), Esc -> Yes quits (the save is written on exit)
+500 key space
+1500 key space
+3000 click 100 370
+3800 shot a_exitbtn.png
+4000 click 395 380
+4500 click 395 172
+5000 shot b_closed.png
+5500 click 120 225
+6000 key ctrl-r
+6500 shot c_delete.png
+7000 click 395 172
+7500 shot d_kept.png
+8000 key ctrl-r
+8500 click 465 172
+9000 shot e_deleted.png
+9500 key esc
+10000 click 465 172
+10500 shot f_never.png
+11000 quit

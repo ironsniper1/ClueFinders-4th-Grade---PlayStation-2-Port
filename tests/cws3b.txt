@@ -1,0 +1,9 @@
+1000 key space
+12000 down 245 163
+12100 move 300 300
+12200 move 330 440
+12300 move 332 442
+12500 up 332 442
+12700 shot s0.png
+13000 shot s1.png
+13600 shot s2.png
