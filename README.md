@@ -1,3 +1,5 @@
+Big thanks to FithFox on the PS2 Scene Discord server for testing this for me!
+
 # CF4PS2: ClueFinders 4th Grade Adventures on the PlayStation 2
 
 A from-scratch C99 reimplementation of the engine behind **The ClueFinders 4th Grade Adventures: Puzzle of the
